@@ -44,6 +44,6 @@ test('player name is retained', () => {
     const mallory = createPlayer('Mallory', 'O');
     const eve = createPlayer('Eve', 'X');
 
-    expect(mallory.name).toBe('Mallory');
-    expect(eve.name).toBe('Eve');
+    expect(mallory.getName()).toBe('Mallory');
+    expect(eve.getName()).toBe('Eve');
 });
