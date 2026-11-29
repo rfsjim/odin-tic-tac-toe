@@ -6,290 +6,209 @@ test('empty board has no winner', () => {
     expect(ticTacToe.isWinner()).toBe(false);
 });
 
-test('each of the three rows can win', () => {
+test.each([
+    { 
+        name: 'top row',
+        moves: [['O', 0, 0], ['O', 0, 1], ['O', 0, 2]],
+    },
+    {
+        name: 'middle row',
+        moves: [['X', 1, 0], ['X', 1, 1], ['X', 1, 2]],
+    },
+    {
+        name: 'bottom row',
+        moves: [['X', 2, 0], ['X', 2, 1], ['X', 2, 2]],
+    },
+    {
+        name: 'bottom row with unrelated markers',
+        moves: [
+            ['O', 0, 0], ['O', 0, 1],
+            ['X', 2, 0], ['X', 2, 1], ['X', 2, 2]
+        ],
+    },
+    {
+        name: 'top row on a full board',
+        moves: [
+            ['X', 0, 0], ['X', 0, 1], ['X', 0, 2],
+            ['O', 1, 0], ['O', 1, 1], ['X', 1, 2],
+            ['X', 2, 0], ['O', 2, 1], ['O', 2, 2], 
+        ],
+    },
+    {
+        name: 'left column',
+        moves: [['O', 0 ,0], ['O', 1, 0], ['O', 2, 0]],
+    },
+    {
+        name: 'middle column',
+        moves: [['X', 0, 1], ['X', 1, 1], ['X', 2, 1]],
+    },
+    {
+        name: 'right column',
+        moves: [['X', 0, 2], ['X', 1, 2], ['X', 2, 2]]
+    },
+    {
+        name: 'right column with unrelated markers',
+        moves: [
+            ['O', 0, 1], ['O', 1, 1],
+            ['X', 0, 2], ['X', 1, 2], ['X', 2, 2],
+        ],
+    },
+    {
+        name: 'left column with unrelated markers',
+        moves: [
+            ['O', 0, 0], ['X', 0, 1],
+            ['O', 1, 0], ['X', 1, 2],
+            ['O', 2, 0],
+        ],
+    },
+    {
+        name: 'left to right diagonal',
+        moves: [['O', 0, 0], ['O', 1, 1], ['O', 2, 2]],
+    },
+    {
+        name: 'right to left diagonal',
+        moves: [['X', 0, 2], ['X', 1, 1], ['X', 2, 0]]
+    },
+    {
+        name: 'left to right diagonal with full board',
+        moves: [
+            ['O', 0, 0], ['X', 0, 1], ['O', 0, 2],
+            ['O', 1, 0], ['O', 1, 1], ['X', 1, 2],
+            ['X', 2, 0], ['X', 2, 1], ['O', 2, 2],
+        ],
+    },
+])('detects a win in the $name', ({ moves }) => {
     ticTacToe.gameInit();
 
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('O', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 1, 0);
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('O', 0, 1);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('X', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('O', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-});
-
-test('each of the three cols can win', () => {
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 2, 0);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('X', 2, 1);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 2);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 0, 1);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 0, 2);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 2, 0);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-});
- 
-test('diagonal directions can win', () => {
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('O', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 2);
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('X', 2, 0);
+    for (const [marker, row, col] of moves) {
+        ticTacToe.placeMarker(marker, row, col);
+    }
 
     expect(ticTacToe.isWinner()).toBe(true);
 });
 
-test('incomplete lines do not consitute a win', () => {
+test.each([
+    {
+        name: 'left to right diagonal',
+        moves: [['O', 0, 0], ['O', 1, 1], ['X', 2, 2]],   
+    },
+    {
+        name: 'right to left diagonal',
+        moves: [['X', 0, 2], ['X', 1, 1], ['O', 2, 0]],
+    },
+    {
+        name: 'right column',
+        moves: [['O', 0, 2], ['X', 1, 2], ['X', 2, 2]],
+    },
+    {
+        name: 'top row',
+        moves: [['O', 0, 0], ['X', 0, 1], ['O', 0, 2]],
+    },
+])('incomplete $name lines do not constitute a win', ({ moves }) => {
     ticTacToe.gameInit();
 
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 2);
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('O', 2, 0);
-
-    expect(ticTacToe.isWinner()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 0, 2);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
+    for (const [marker, row, col] of moves) {
+        ticTacToe.placeMarker(marker, row, col);
+    }
 
     expect(ticTacToe.isWinner()).toBe(false);
 });
 
-test('markers scattered across different lines do not consitute a win or stalemate', () => {
+test.each([
+    {
+        name: 'top row dip',
+        moves: [['X', 0, 0], ['X', 0, 2], ['X', 1, 1]],
+    },
+    {
+        name: 'left dip',
+        moves: [['O', 0, 0], ['O', 1, 1], ['O', 2, 0]],
+    },
+    {
+        name: 'stars',
+        moves: [
+            ['X', 0, 1],
+            ['X', 1, 0], ['X', 1, 2],
+            ['X', 2, 1],
+        ],
+    },
+    {
+        name: 'box points',
+        moves: [
+            ['O', 0, 0], ['O', 0, 2],
+            ['O', 2, 0], ['O', 2, 2],
+        ],
+    },
+])('markers scattered as $name across different cells do not constitute a win or stalemate', ({ moves }) => {
     ticTacToe.gameInit();
 
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('X', 0, 2);
-
-    expect(ticTacToe.isWinner()).toBe(false);
-    expect(ticTacToe.isStalemate()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('O', 2, 0);
+    for (const [marker, row, col] of moves) {
+        ticTacToe.placeMarker(marker, row, col);
+    }
 
     expect(ticTacToe.isWinner()).toBe(false);
     expect(ticTacToe.isStalemate()).toBe(false);
 });
 
-test('a completed draw does not consitute a win', () => {
+test.each([
+    {
+        name: 'the pinwheel',
+        moves: [
+            ['X', 0, 0], ['O', 0, 1], ['O', 0, 2],
+            ['O', 1, 0], ['X', 1, 1], ['X', 1, 2],
+            ['X', 2, 0], ['X', 2, 1], ['O', 2, 2],
+        ],
+    },
+    {
+        name: 'the cup',
+        moves: [
+            ['X', 0, 0], ['X', 0, 1], ['O', 0, 2],
+            ['O', 1, 0], ['O', 1, 1], ['X', 1, 2],
+            ['X', 2, 0], ['O', 2, 1], ['X', 2, 2],  
+        ],
+    },
+    {
+        name: 'the arrowhead',
+        moves: [
+            ['X', 0, 0], ['X', 0, 1], ['O', 0, 2],
+            ['O', 1, 0], ['O', 1, 1], ['X', 1, 2],
+            ['X', 2, 0], ['X', 2, 1], ['O', 2, 2],
+        ],
+    },
+])('a completed draw $name does not constitute a win and stalemate is detected', ({ moves }) => {
     ticTacToe.gameInit();
 
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('O', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('O', 2, 2);
+    for (const [marker, row, col] of moves) {
+        ticTacToe.placeMarker(marker, row, col);
+    }
 
     expect(ticTacToe.isWinner()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('O', 2, 1);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('O', 2, 2);
-
-    expect(ticTacToe.isWinner()).toBe(false);
-});
-
-test('a stalemate is correctly identified', () => {
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('O', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('O', 2, 2);
-
-    expect(ticTacToe.isStalemate()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('O', 2, 1);
-    ticTacToe.placeMarker('X', 2, 2);
-
-    expect(ticTacToe.isStalemate()).toBe(true);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('O', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('O', 2, 2);
-
     expect(ticTacToe.isStalemate()).toBe(true);
 });
 
-test('a winning board is not a stalemate', () => {
+test.each([
+    {
+        name: 'left right diagonal',
+        moves: [['O', 0, 0], ['O', 1, 1], ['O', 2, 2]],
+    },
+    {
+        name: 'right left diagonal',
+        moves: [['X', 0, 2], ['X', 1, 1], ['X', 2, 0]],
+    },
+    {
+        name: 'top row on a full board',
+        moves: [
+            ['X', 0, 0], ['X', 0, 1], ['X', 0, 2],
+            ['O', 1, 0], ['O', 1, 1], ['X', 1, 2],
+            ['X', 2, 0], ['O', 2, 1], ['O', 2, 2], 
+        ],
+    },
+])('a winning board $name is not a stalemate', ({ moves}) => {
     ticTacToe.gameInit();
 
-    ticTacToe.placeMarker('O', 0, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('O', 2, 2);
+    for (const [marker, row, col] of moves) {
+        ticTacToe.placeMarker(marker, row, col);
+    }
 
     expect(ticTacToe.isStalemate()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 2);
-    ticTacToe.placeMarker('X', 1, 1);
-    ticTacToe.placeMarker('X', 2, 0);
-
-    expect(ticTacToe.isStalemate()).toBe(false);
-
-    ticTacToe.gameInit();
-
-    ticTacToe.placeMarker('X', 0, 0);
-    ticTacToe.placeMarker('X', 0, 1);
-    ticTacToe.placeMarker('X', 0, 2);
-    ticTacToe.placeMarker('O', 1, 0);
-    ticTacToe.placeMarker('O', 1, 1);
-    ticTacToe.placeMarker('X', 1, 2);
-    ticTacToe.placeMarker('X', 2, 0);
-    ticTacToe.placeMarker('X', 2, 1);
-    ticTacToe.placeMarker('O', 2, 2);
-
-    expect(ticTacToe.isStalemate()).toBe(false);
+    expect(ticTacToe.isWinner()).toBe(true);
 });
