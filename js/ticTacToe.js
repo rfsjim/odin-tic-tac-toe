@@ -21,7 +21,11 @@
  */
 
 /**
- * @typedef {'X' | 'O' | undefined} TicTacToeMarker
+ * @typedef {'X' | 'O'} TicTacToeMarker
+ */
+
+/**
+ * @typedef { TicTacToeMarker | undefined} TicTacToeCell
  */
 
 /**
@@ -33,6 +37,10 @@
  */
 
 /**
+ * @typedef {Map<TicTacToeMarker, TicTacToePlayer>} TicTacToePlayerMap
+ */
+
+/**
  * Gameboard to play Tic Tac Toe on
  * Object contains an array
  * Only needs ONE - candidate for IIFE
@@ -41,8 +49,8 @@ const gameboard = (
     () => {
         /**
          * Creates a dense 2d square grid from given dimension
-         * All elements will initalise with undefined.
-         * @param {number} dimension 
+         * All elements will initialise with undefined.
+         * @param {number} [dimension=3] 
          */
         const createGrid = (dimension = 3) => {
             if (!isNumberValid(dimension)) {
@@ -62,17 +70,13 @@ const gameboard = (
          * @returns {boolean}
          */
         const isPositionAvailable = (gameGrid, x, y) => {
-            if (!isPositionValid(gameGrid, x, y,)) {
-                throw new Error("Invalid x and y Co-Ordinates");
-            }
-
             return gameGrid[x][y] === undefined; 
         };
 
         /**
          * Places Marker on Game Board
          * @param {TicTacToeMarker} marker 
-         * @param {TicTacToeMarker[][]} gameGrid 
+         * @param {TicTacToeCell[][]} gameGrid 
          * @param {number} x 
          * @param {number} y 
          */
@@ -183,9 +187,14 @@ const ticTacToe = (
          */
 
         /**
-         * @type {TicTacToeMarker[][]}
+         * @type {TicTacToeCell[][]}
          */
         let gameGrid;
+
+        /**
+         * @type {TicTacToePlayerMap}
+         */
+        const players = new Map();
 
         /**
          * Creates new gameboard
@@ -197,14 +206,14 @@ const ticTacToe = (
 
         /**
          * Is there a winner
-         * @param {TicTacToeMarker[][]} board
+         * @param {TicTacToeCell[][]} [board=gameGrid]
          * @returns {boolean}
          */
         const isWinner = (board = gameGrid) => {
             const winningLength = board.length;
 
             /**
-             * @type {TicTacToeMarker}
+             * @type {TicTacToeCell}
              */
             let lastMarker = undefined;
             let count = 0;
@@ -288,7 +297,7 @@ const ticTacToe = (
          * Checks boards without undefined values (completed)
          * For non winning setups
          * 
-         * @param {TicTacToeMarker[][]} board
+         * @param {TicTacToeCell[][]} [board=gameGrid]
          * @returns {boolean}
          */
         const isStalemate = (board = gameGrid) => {
@@ -311,7 +320,27 @@ const ticTacToe = (
             gameboard.placeMarker(marker, gameGrid, x, y);
         };
 
-        const alternatePlayer = (currentMarker) => {
+        /**
+         * Determine Next Marker to Play
+         * @param {TicTacToeMarker} currentMarker 
+         * @returns {TicTacToeMarker}
+         */
+        const determineNextMarker = (currentMarker) => {
+            return (currentMarker === 'O') ? 'X' : 'O';
+        };
+
+        /**
+         * Creates New Player
+         * @param {string} name
+         */
+        const newPlayer = (name) => {
+            if (players.size > 1) {
+                throw new Error("Already two players");
+            }
+
+            const marker = (players.keys().next().value === 'O') ? 'X' : 'O';
+            const player = createPlayer(name, marker);
+            players.set(marker, player);
 
         };
 
@@ -320,6 +349,7 @@ const ticTacToe = (
             isWinner,
             isStalemate,
             placeMarker,
+            newPlayer
         };
     }
 )();
