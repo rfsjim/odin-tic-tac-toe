@@ -9,9 +9,7 @@
 /**
  * Mental Modelling 
  * Real World Activity  Proposed Owner
- * Draw the grid    Gameboard (x)
- * Check position availability  Gameboard (x)
- * Place marker Gameboard (x)
+ 
  * Knows current turn   Players
  * Increment score  Player from instruction by game controller
  * Is marker already in use  Game controller
@@ -20,7 +18,6 @@
  * Decide who starts    Game controller
  * Tracks current turn  Game controller
  * Alternate turns   Game controller
- * Determine winner or stalemate    Game controller
  */
 
 /**
@@ -28,10 +25,17 @@
  */
 
 /**
+ * @typedef {Object} TicTacToePlayer
+ * @property {() => string} getName
+ * @property {() => number} getScore
+ * @property {() => void} increaseScore
+ * @property {() => TicTacToeMarker} getMarker
+ */
+
+/**
  * Gameboard to play Tic Tac Toe on
  * Object contains an array
  * Only needs ONE - candidate for IIFE
- * @param {number} dimension 
  */
 const gameboard = (
     () => {
@@ -143,17 +147,18 @@ const gameboard = (
  * Better suited to a Player Factory?
  * @param {string} name 
  * @param {TicTacToeMarker} marker 
+ * @returns {TicTacToePlayer} Player Object
  */
 function createPlayer(name, marker) {
     let score = 0;
 
+    const getName = () => name;
     const getScore = () => score;
     const increaseScore = () => { score++; };
-
     const getMarker = () => marker;
 
     return {
-        name,
+        getName,
         getScore,
         increaseScore,
         getMarker,
@@ -304,6 +309,10 @@ const ticTacToe = (
          */
         const placeMarker  = (marker, x, y) => {
             gameboard.placeMarker(marker, gameGrid, x, y);
+        };
+
+        const alternatePlayer = (currentMarker) => {
+
         };
 
         return {
