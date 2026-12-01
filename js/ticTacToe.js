@@ -335,7 +335,7 @@ const ticTacToe = (
          */
         const newPlayer = (name) => {
             if (players.size > 1) {
-                throw new Error("Already two players");
+                throw new Error("There are already two players");
             }
 
             const marker = (players.keys().next().value === 'O') ? 'X' : 'O';
@@ -344,12 +344,38 @@ const ticTacToe = (
 
         };
 
+        const proxyPlayerObject = (marker) => {
+            if (players.get(marker) === undefined) {
+                throw new Error('Invalid marker');
+            }
+            return new Proxy(players.get(marker), {
+                get(obj, prop) {
+                    if (prop === 'increaseScore') {
+                        throw new Error('Cannot increase score');
+                    }
+                    
+                    const value = obj[prop];
+                    return typeof value === 'function' ? value.bind(obj) : value;
+                },
+                set() {
+                    throw new Error('Cannot modify properties');
+                },
+                deleteProperty() {
+                    throw new Error('Cannot delete properties');
+                },
+                defineProperty() {
+                    throw new Error('CAnnot define properties');
+                },
+            });
+        };
+
         return {
             gameInit,
             isWinner,
             isStalemate,
             placeMarker,
-            newPlayer
+            newPlayer,
+            proxyPlayerObject
         };
     }
 )();
