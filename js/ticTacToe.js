@@ -344,27 +344,22 @@ const ticTacToe = (
 
         };
 
-        const proxyPlayerObject = (marker) => {
-            if (players.get(marker) === undefined) {
+        const createPlayerView = (marker) => {
+            const player = players.get(marker);
+
+            if (player === undefined) {
                 throw new Error('Invalid marker');
             }
-            return new Proxy(players.get(marker), {
-                get(obj, prop) {
-                    if (prop === 'increaseScore') {
-                        throw new Error('Cannot increase score');
-                    }
-                    
-                    const value = obj[prop];
-                    return typeof value === 'function' ? value.bind(obj) : value;
+
+            return Object.freeze({
+                get name() {
+                    return player.getName();
                 },
-                set() {
-                    throw new Error('Cannot modify properties');
+                get score() {
+                    return player.getScore();
                 },
-                deleteProperty() {
-                    throw new Error('Cannot delete properties');
-                },
-                defineProperty() {
-                    throw new Error('CAnnot define properties');
+                get marker() {
+                    return player.getMarker();
                 },
             });
         };
@@ -375,7 +370,7 @@ const ticTacToe = (
             isStalemate,
             placeMarker,
             newPlayer,
-            proxyPlayerObject
+            createPlayerView,
         };
     }
 )();
