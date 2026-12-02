@@ -344,6 +344,10 @@ const ticTacToe = (
 
         };
 
+        /**
+         * Create Player View
+         * @param {TicTacToeMarker} marker
+         */
         const createPlayerView = (marker) => {
             const player = players.get(marker);
 

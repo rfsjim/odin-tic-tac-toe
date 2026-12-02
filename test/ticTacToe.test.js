@@ -212,3 +212,38 @@ test.each([
     expect(ticTacToe.isStalemate()).toBe(false);
     expect(ticTacToe.isWinner()).toBe(true);
 });
+
+test.skip.each([
+    {
+        currentMarker: 'O',
+        expectedMarker: 'X',
+    },
+    {
+        currentMarker: 'X',
+        expectedMarker: 'O',
+    },
+])(
+    'Player marker $currentMarker toggles to $expectedMarker', ({ currentMarker, expectedMarker }) => {
+        expect(ticTacToe.determineNextMarker(currentMarker)).toBe(expectedMarker);
+    }
+);
+
+test.each([
+    'fred',
+    'X',
+    'O',
+])(
+    'Player View retrieving an unregistered player %p throws an error',
+    marker => {
+        expect(() => ticTacToe.createPlayerView(marker)).toThrow('Invalid marker');
+    }
+);
+
+test('Player view exposes the correct player properties', () => {
+    ticTacToe.newPlayer('Floss');
+    const frozenFloss = ticTacToe.createPlayerView('O');
+
+    expect(frozenFloss.name).toBe('Floss');
+    expect(frozenFloss.marker).toBe('O');
+    expect(frozenFloss.score).toBe(0);
+});
