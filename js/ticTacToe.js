@@ -368,6 +368,36 @@ const ticTacToe = (
             });
         };
 
+        const play = (board = gameGrid) => {
+            if (players.size !== 2) {
+                throw new Error('Two players required');
+            }
+
+            const isRoundComplete = false;
+            let currentMarker = 'X';
+            let boardLength = 0;
+
+            while (!isRoundComplete) {
+                if (board.flat().length !== boardLength) {
+                    const player = currentMarker === 'O' ? players.get('O') : players.get('X');
+
+                    if (isWinner(board)) {
+                        player.increaseScore();
+                        isRoundComplete = true;
+                    }
+
+                    if (isStalemate(board)) {
+                        isRoundComplete = true;
+                    }
+
+                    currentMarker = determineNextMarker(currentMarker);
+                    boardLength = board.flat().length;
+                }
+            }
+
+            gameInit();
+        };
+
         return {
             gameInit,
             isWinner,
