@@ -213,6 +213,7 @@ test.each([
     expect(ticTacToe.isWinner()).toBe(true);
 });
 
+// TODO: The controller will have better ways to test the internal function at a later date.
 test.skip.each([
     {
         currentMarker: 'O',
